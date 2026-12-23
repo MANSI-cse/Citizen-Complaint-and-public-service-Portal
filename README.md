@@ -1,2 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="Segoe UI,Arial,sans-serif" xmlns:c2pa="http://c2pa.org/manifest"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f2a4a"/><stop offset="1" stop-color="#0d9488"/></linearGradient></defs><rect x="0" y="0" width="1200" height="640" rx="20" fill="url(#g)"/><text x="600" y="52" font-size="30" fill="#fff" font-weight="700" text-anchor="middle">Citizen Complaint &amp; Public Service Portal</text><text x="600" y="80" font-size="15" fill="#ccfbf1" font-weight="400" text-anchor="middle">UI concept illustration</text><rect x="50" y="105" width="760" height="500" rx="16" fill="#f8fafc"/><rect x="50" y="105" width="760" height="48" rx="16" fill="#1e293b"/><circle cx="78" cy="129" r="6" fill="#f87171"/><circle cx="100" cy="129" r="6" fill="#fbbf24"/><circle cx="122" cy="129" r="6" fill="#4ade80"/><text x="440" y="134" font-size="14" fill="#e2e8f0" font-weight="400" text-anchor="start">Home</text><text x="535" y="134" font-size="14" fill="#e2e8f0" font-weight="400" text-anchor="start">Register</text><text x="630" y="134" font-size="14" fill="#e2e8f0" font-weight="400" text-anchor="start">Track</text><text x="725" y="134" font-size="14" fill="#e2e8f0" font-weight="400" text-anchor="start">Dashboard</text><text x="80" y="190" font-size="22" fill="#1e293b" font-weight="700" text-anchor="start">Submit Complaint</text><text x="80" y="220" font-size="13" fill="#64748b" font-weight="400" text-anchor="start">Area Type</text><rect x="80" y="228" width="330" height="36" rx="8" fill="#e2e8f0"/><text x="94" y="252" font-size="15" fill="#1e293b" font-weight="400" text-anchor="start">Rural</text><text x="80" y="290" font-size="13" fill="#64748b" font-weight="400" text-anchor="start">Category</text><rect x="80" y="298" width="330" height="36" rx="8" fill="#e2e8f0"/><text x="94" y="322" font-size="15" fill="#1e293b" font-weight="400" text-anchor="start">Village Road</text><text x="80" y="360" font-size="13" fill="#64748b" font-weight="400" text-anchor="start">Level</text><rect x="80" y="368" width="330" height="36" rx="8" fill="#e2e8f0"/><text x="94" y="392" font-size="15" fill="#1e293b" font-weight="400" text-anchor="start">Gram Panchayat</text><text x="440" y="220" font-size="13" fill="#64748b" font-weight="400" text-anchor="start">Description</text><rect x="440" y="228" width="340" height="128" rx="8" fill="#e2e8f0"/><text x="454" y="254" font-size="15" fill="#1e293b" font-weight="400" text-anchor="start">I would like to report an issue</text><text x="454" y="278" font-size="15" fill="#1e293b" font-weight="400" text-anchor="start">regarding Village Road in my</text><text x="454" y="302" font-size="15" fill="#1e293b" font-weight="400" text-anchor="start">Rural area...</text><rect x="440" y="368" width="165" height="38" rx="10" fill="#0d9488"/><text x="522" y="392" font-size="14" fill="#fff" font-weight="600" text-anchor="middle">Voice Input</text><rect x="615" y="368" width="165" height="38" rx="10" fill="#6366f1"/><text x="697" y="392" font-size="14" fill="#fff" font-weight="600" text-anchor="middle">Draft Complaint</text><rect x="143" y="462" width="164" height="5" rx="2" fill="#0d9488"/><circle cx="125" cy="464" r="18" fill="#0d9488"/><text x="125" y="469" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">1</text><text x="125" y="506" font-size="13" fill="#1e293b" font-weight="400" text-anchor="middle">Submitted</text><rect x="343" y="462" width="164" height="5" rx="2" fill="#cbd5e1"/><circle cx="325" cy="464" r="18" fill="#0d9488"/><text x="325" y="469" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">2</text><text x="325" y="506" font-size="13" fill="#1e293b" font-weight="400" text-anchor="middle">Under Review</text><rect x="543" y="462" width="164" height="5" rx="2" fill="#cbd5e1"/><circle cx="525" cy="464" r="18" fill="#cbd5e1"/><text x="525" y="469" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">3</text><text x="525" y="506" font-size="13" fill="#1e293b" font-weight="400" text-anchor="middle">In Process</text><circle cx="725" cy="464" r="18" fill="#cbd5e1"/><text x="725" y="469" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">4</text><text x="725" y="506" font-size="13" fill="#1e293b" font-weight="400" text-anchor="middle">Resolved</text><rect x="80" y="535" width="700" height="45" rx="10" fill="#1e293b"/><text x="430" y="563" font-size="16" fill="#fff" font-weight="600" text-anchor="middle">Submit Complaint</text><rect x="840" y="105" width="310" height="119" rx="14" fill="#fff"/><text x="865" y="143" font-size="15" fill="#64748b" font-weight="400" text-anchor="start">Total Complaints</text><text x="865" y="192" font-size="34" fill="#1e293b" font-weight="700" text-anchor="start">120</text><rect x="840" y="232" width="310" height="119" rx="14" fill="#fff"/><text x="865" y="270" font-size="15" fill="#64748b" font-weight="400" text-anchor="start">Resolved</text><text x="865" y="319" font-size="34" fill="#0d9488" font-weight="700" text-anchor="start">85</text><rect x="840" y="359" width="310" height="119" rx="14" fill="#fff"/><text x="865" y="397" font-size="15" fill="#64748b" font-weight="400" text-anchor="start">Pending</text><text x="865" y="446" font-size="34" fill="#d97706" font-weight="700" text-anchor="start">35</text><rect x="840" y="486" width="310" height="119" rx="14" fill="#fff"/><text x="865" y="524" font-size="15" fill="#64748b" font-weight="400" text-anchor="start">Most Common</text><text x="865" y="573" font-size="34" fill="#6366f1" font-weight="700" text-anchor="start">Road Damage</text><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiZTc0ODcxYS1iYWZkLTQ2ZjgtYWNmNC1mODcyN2FmYTcxZDgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMQGYjtf8dkJTfiJkEv7htQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0OTQ3Mjc5MS0wZTZkLTQ3OTgtYjdkOS1hZThkN2M5ZGMyODVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoXAZCJn/Xk9O10H7QQJKMYgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggscN0/rH4vxAA6WXKCLeBd0dm0gfHYWggf+9EE1i4CY+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHvQyPu73UkGMmAdglo8sb8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIOoJuoCtFAezLxiDURn1YNFHNyrgAur9YFu9jw3AuHnHZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRY9Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmJlNzQ4NzFhLWJhZmQtNDZmOC1hY2Y0LWY4NzI3YWZhNzFkOC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmUxZWMzMjdmLThhMzgtNGNlNS05NmEzLTFhOTM4YWExZjRkYnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCxw3T+sfi/EADpZcoIt4F3R2bSB8dhaCB/70QTWLgJj6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg8aKTcj9XfxRz29hgq3RbjCWCzItrE163MBPzh9CJ9sqiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggEKjg2pueVfRl83DRArQxR2224Z89Px2lVYsnWuvTMBV0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQNT2BPWZ6YmJ3MUiS+RpuD4K1NAKLeW1fw69qVHPGQWprD5ZXESX8QxJRxHpofE7+LJsW5aEU5Y6PzVHRWb88ss=</c2pa:manifest></metadata></svg>
+<div align="center">
 
+# 🏛️ Citizen Complaint & Public Service Portal
+
+**A front-end prototype for reporting rural and urban civic issues**
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Status](https://img.shields.io/badge/Status-Prototype-blue?style=for-the-badge)
+
+[Problem](#problem) • [Screenshots](#screenshots) • [Features](#features) • [Tech Stack](#tech-stack) • [Workflow](#workflow) • [Setup](#setup) • [Roadmap](#roadmap)
+
+</div>
+
+<a id="problem"></a>
+## 🎯 Problem & Solution
+
+Citizens often do not know where to report a civic issue or how to describe it. This prototype guides them by area type, category and complaint level, and lets them speak or auto-draft the description.
+
+<a id="screenshots"></a>
+## 📸 Screenshots
+
+<p align="center"><img src="screenshots/1-home.png" width="85%" alt="Home page"/><br/><b>Home</b></p>
+
+<table>
+<tr><td width="50%" valign="top"><a href="screenshots/2-rural-complaint.png"><img src="screenshots/2-rural-complaint.png" width="100%" alt="Rural Complaint"/></a><p align="center"><b>Rural Complaint</b><br/>Village categories with a drafted description</p></td><td width="50%" valign="top"><a href="screenshots/3-urban-complaint.png"><img src="screenshots/3-urban-complaint.png" width="100%" alt="Urban Complaint"/></a><p align="center"><b>Urban Complaint</b><br/>City categories and community voting</p></td></tr>
+<tr><td width="50%" valign="top"><a href="screenshots/4-tracker.png"><img src="screenshots/4-tracker.png" width="100%" alt="Status Tracker"/></a><p align="center"><b>Status Tracker</b><br/>Four-stage progress view (sample)</p></td><td width="50%" valign="top"><a href="screenshots/5-dashboard.png"><img src="screenshots/5-dashboard.png" width="100%" alt="Dashboard"/></a><p align="center"><b>Dashboard</b><br/>Analytics cards (sample data)</p></td></tr>
+</table>
+
+<a id="features"></a>
+## ✨ Features
+
+| Feature | How it works |
+|---|---|
+| 🏘️ Rural / Urban categories | List updates with the selected area |
+| 🏢 Complaint level | Gram Panchayat, District, State or Central |
+| 🎤 Voice input | Web Speech API (`en-IN`) |
+| 📝 Complaint drafting | JavaScript text template |
+| 📍 Location | Browser Geolocation API |
+| 📎 Evidence & anonymity | File input and checkbox in the form |
+| 👍 Community voting | Live counter for the current session |
+
+<a id="tech-stack"></a>
+## 🛠️ Tech Stack
+
+| Layer | Used |
+|---|---|
+| Structure | HTML5 |
+| Styling | CSS3 |
+| Logic | JavaScript |
+| Browser APIs | Web Speech, Geolocation |
+
+<a id="workflow"></a>
+## 🔄 Workflow
+
+```mermaid
+flowchart LR
+    A[Select area] --> B[Choose category and level]
+    B --> C[Type, speak or draft]
+    C --> D[Add evidence and location]
+    D --> E[Submit]
+```
+
+<a id="setup"></a>
+## 🚀 Setup
+
+```bash
+git clone https://github.com/MANSI-cse/Citizen-Complaint-and-public-service-Portal.git
+cd Citizen-Complaint-and-public-service-Portal/src
+```
+
+Open `index.html` in a browser. Chrome is recommended for voice input.
+
+## 📁 Project Structure
+
+```text
+├── src/            # index.html, style.css, script.js
+├── screenshots/    # App screenshots
+└── README.md
+```
+
+<a id="roadmap"></a>
+## 🗺️ Roadmap
+
+- [ ] Node.js and Express backend
+- [ ] MongoDB or MySQL database for saving complaints
+- [ ] Photo upload storage
+- [ ] User authentication (JWT/OAuth) and admin panel
+- [ ] Mobile-responsive layout
+- [ ] Real-time tracking and analytics
+- [ ] AI-based summarization
+
+## 🤝 Contributing
+
+All contributions are welcome. Open an issue for bugs or feature ideas, or submit a pull request.
