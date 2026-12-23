@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Citizen Complaint Portal</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Citizen Complaint & Public Service Portal</h1>
+
+<p class="subtitle">
+"Your voice as a citizen helps build a stronger and better nation."
+</p>
+
+</header>
+
+
+<nav>
+
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('complaint')">Register Complaint</button>
+<button onclick="showPage('tracker')">Track Complaint</button>
+<button onclick="showPage('dashboard')">Dashboard</button>
+
+</nav>
+
+
+<!-- HOME -->
+
+<section id="home" class="active">
+
+<h2>Citizen Public Grievance System</h2>
+
+<p>
+Report problems from rural villages or urban cities.
+Help authorities improve infrastructure and public services.
+</p>
+
+<div class="hero">
+
+<img src="https://images.unsplash.com/photo-1597262975002-c5c3b14bbd62">
+
+<img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad">
+
+</div>
+
+</section>
+
+
+<!-- COMPLAINT PAGE -->
+
+<section id="complaint">
+
+<h2>Submit Complaint</h2>
+
+<form id="complaintForm">
+
+<label>Name</label>
+<input type="text" id="name" placeholder="Enter your name">
+
+
+<label>Area Type</label>
+
+<select id="areaType" onchange="loadAreaCategories()">
+
+<option value="">Select Area</option>
+<option>Rural</option>
+<option>Urban</option>
+
+</select>
+
+
+<label>Complaint Category</label>
+
+<select id="category">
+
+<option>Select Category</option>
+
+</select>
+
+
+<label>Complaint Level</label>
+
+<select id="department">
+
+<option>Gram Panchayat</option>
+<option>District</option>
+<option>State</option>
+<option>Central</option>
+
+</select>
+
+
+<label>Complaint Description</label>
+
+<textarea id="complaintText" placeholder="Describe your problem"></textarea>
+
+
+<br>
+
+<button type="button" onclick="startVoice()">
+🎤 Voice Assistant
+</button>
+
+
+<button type="button" onclick="generateAIComplaint()">
+🤖 AI Write Complaint
+</button>
+
+
+<label>Upload Photo / Video Evidence</label>
+
+<input type="file">
+
+
+<label>Anonymous Complaint</label>
+
+<input type="checkbox" id="anonymous">
+
+
+<label>Location</label>
+
+<input type="text" id="location">
+
+<button type="button" onclick="getLocation()">
+Detect Location
+</button>
+
+<br><br>
+
+<button class="submit">
+Submit Complaint
+</button>
+
+<p id="submitMessage"></p>
+
+</form>
+
+
+<h3>Community Voting</h3>
+
+<p>Broken road near village center</p>
+
+<button class="vote" onclick="vote()">Vote</button>
+
+<p id="voteCount">Votes: 0</p>
+
+</section>
+
+
+<!-- TRACKER -->
+
+<section id="tracker">
+
+<h2>Complaint Status Tracker</h2>
+
+<input type="text" id="trackId" placeholder="Enter complaint ID">
+<button type="button" onclick="trackComplaint()">Check Status</button>
+<p id="trackMessage"></p>
+
+<div class="tracker">
+
+<div class="step">Submitted</div>
+<div class="step">Under Review</div>
+<div class="step">In Process</div>
+<div class="step">Resolved</div>
+
+</div>
+
+<p>Estimated Resolution Time: 3-5 Days</p>
+
+</section>
+
+
+<!-- DASHBOARD -->
+
+<section id="dashboard">
+
+<h2>Complaint Analytics</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Complaints</h3>
+<p id="total">-</p>
+</div>
+
+<div class="card">
+<h3>Resolved</h3>
+<p id="resolved">-</p>
+</div>
+
+<div class="card">
+<h3>Pending</h3>
+<p id="pending">-</p>
+</div>
+
+<div class="card">
+<h3>Most Common Issue</h3>
+<p id="common">-</p>
+</div>
+
+</div>
+
+</section>
+
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
