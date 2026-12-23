@@ -70,7 +70,7 @@ flowchart LR
 ![Rural complaint with village categories](screenshots/2-rural-complaint.png)
 
 ### Urban Complaint
-![Urban complaint with community voting](screenshots/3-urban-complaint.png)
+![Urban complaint with community voting](https://github.com/MANSI-cse/Citizen-Complaint-and-public-service-Portal/blob/main/Images/Screenshot%20(61).png)
 
 ### Status Tracker (sample)
 ![Status tracker](https://github.com/MANSI-cse/Citizen-Complaint-and-public-service-Portal/blob/main/Images/Screenshot%20(64).png)
