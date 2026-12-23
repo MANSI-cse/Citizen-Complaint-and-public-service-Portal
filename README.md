@@ -75,8 +75,9 @@ flowchart LR
 ### Status Tracker (sample)
 ![Status tracker](https://github.com/MANSI-cse/Citizen-Complaint-and-public-service-Portal/blob/main/Images/Screenshot%20(64).png)
 
-### Dashboard (https://github.com/MANSI-cse/Citizen-Complaint-and-public-service-Portal/blob/main/Images/Screenshot%20(62).png)
-![Dashboard]()
+### Dashboard 
+![Dashboard](https://github.com/MANSI-cse/Citizen-Complaint-and-public-service-Portal/blob/main/Images/Screenshot%20(62).png)
+
 
 ## 📂 Project Structure
 ```text
