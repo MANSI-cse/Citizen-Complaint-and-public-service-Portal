@@ -1,57 +1,56 @@
-<div align="center">
-
 # 🏛️ Citizen Complaint & Public Service Portal
 
-**A front-end prototype for reporting rural and urban civic issues**
+<p align="center"><strong>Your Voice, Your Community.</strong></p>
+<p align="center">A front-end prototype for reporting rural and urban civic issues.</p>
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Status](https://img.shields.io/badge/Status-Prototype-blue?style=for-the-badge)
+<p align="center">
+<img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5"/>
+<img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3"/>
+<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript"/>
+<img src="https://img.shields.io/badge/Status-Prototype-blue?style=for-the-badge" alt="Prototype"/>
+</p>
 
-[Problem](#problem) • [Screenshots](#screenshots) • [Features](#features) • [Tech Stack](#tech-stack) • [Workflow](#workflow) • [Setup](#setup) • [Roadmap](#roadmap)
+---
 
-</div>
+## 📌 About the Project
+This portal guides citizens through raising a civic complaint. They pick the area type, category and complaint level, then type, speak or auto-draft the description. It is a front-end prototype with no backend yet.
 
-<a id="problem"></a>
-## 🎯 Problem & Solution
+## 🎯 Problem Statement
+- Citizens often do not know where to report a civic issue.
+- They may not know how to describe it.
+- Rural and urban areas have different kinds of problems.
 
-Citizens often do not know where to report a civic issue or how to describe it. This prototype guides them by area type, category and complaint level, and lets them speak or auto-draft the description.
+## 💡 Proposed Solution
+A guided form with area-based categories, a choice of authority level, and voice input or drafting help for the description.
 
-<a id="screenshots"></a>
-## 📸 Screenshots
+## ✨ Key Features
 
-<p align="center"><img src="screenshots/1-home.png" width="85%" alt="Home page"/><br/><b>Home</b></p>
+### 1. Guided Complaint Filing
+- Categories change with the rural or urban area selected.
+- Levels: Gram Panchayat, District, State or Central.
 
-<table>
-<tr><td width="50%" valign="top"><a href="screenshots/2-rural-complaint.png"><img src="screenshots/2-rural-complaint.png" width="100%" alt="Rural Complaint"/></a><p align="center"><b>Rural Complaint</b><br/>Village categories with a drafted description</p></td><td width="50%" valign="top"><a href="screenshots/3-urban-complaint.png"><img src="screenshots/3-urban-complaint.png" width="100%" alt="Urban Complaint"/></a><p align="center"><b>Urban Complaint</b><br/>City categories and community voting</p></td></tr>
-<tr><td width="50%" valign="top"><a href="screenshots/4-tracker.png"><img src="screenshots/4-tracker.png" width="100%" alt="Status Tracker"/></a><p align="center"><b>Status Tracker</b><br/>Four-stage progress view (sample)</p></td><td width="50%" valign="top"><a href="https://github.com/MANSI-cse/Citizen-Complaint-and-public-service-Portal/blob/main/Images/Screenshot%20(63).png" width="100%" alt="Dashboard"/></a><p align="center"><b>Dashboard</b><br/>Analytics cards (sample data)</p></td></tr>
-</table>
+### 2. Easy Description
+- Voice input using the Web Speech API (`en-IN`).
+- Drafting from a JavaScript text template.
 
-<a id="features"></a>
-## ✨ Features
+### 3. Supporting Details
+- Location through the browser Geolocation API.
+- Evidence file input and an anonymity checkbox.
 
-| Feature | How it works |
-|---|---|
-| 🏘️ Rural / Urban categories | List updates with the selected area |
-| 🏢 Complaint level | Gram Panchayat, District, State or Central |
-| 🎤 Voice input | Web Speech API (`en-IN`) |
-| 📝 Complaint drafting | JavaScript text template |
-| 📍 Location | Browser Geolocation API |
-| 📎 Evidence & anonymity | File input and checkbox in the form |
-| 👍 Community voting | Live counter for the current session |
+### 4. Community & Tracking
+- Vote counter for the current session.
+- Four-stage status tracker (sample).
+- Dashboard cards (sample data).
 
-<a id="tech-stack"></a>
-## 🛠️ Tech Stack
+## 🛠️ Technology Stack
 
-| Layer | Used |
+| Component | Technology |
 |---|---|
 | Structure | HTML5 |
 | Styling | CSS3 |
 | Logic | JavaScript |
 | Browser APIs | Web Speech, Geolocation |
 
-<a id="workflow"></a>
 ## 🔄 Workflow
 
 ```mermaid
@@ -62,27 +61,39 @@ flowchart LR
     D --> E[Submit]
 ```
 
-<a id="setup"></a>
-## 🚀 Setup
+## 📸 Application Screenshots
 
+### Home
+<p align="center"><img src="screenshots/1-home.png" width="85%" alt="Home page"/></p>
+
+### Rural Complaint
+![Rural complaint with village categories](screenshots/2-rural-complaint.png)
+
+### Urban Complaint
+![Urban complaint with community voting](screenshots/3-urban-complaint.png)
+
+### Status Tracker (sample)
+![Status tracker](screenshots/4-tracker.png)
+
+### Dashboard (sample data)
+![Dashboard](Images/Screenshot%20(63).png)
+
+## 📂 Project Structure
+```text
+├── src/            # index.html, style.css, script.js
+├── screenshots/    # App screenshots
+├── Images/         # Dashboard screenshot
+└── README.md
+```
+
+## ⚙️ Installation & Setup
 ```bash
 git clone https://github.com/MANSI-cse/Citizen-Complaint-and-public-service-Portal.git
 cd Citizen-Complaint-and-public-service-Portal/src
 ```
-
 Open `index.html` in a browser. Chrome is recommended for voice input.
 
-## 📁 Project Structure
-
-```text
-├── src/            # index.html, style.css, script.js
-├── screenshots/    # App screenshots
-└── README.md
-```
-
-<a id="roadmap"></a>
-## 🗺️ Roadmap
-
+## 🔮 Future Enhancements
 - [ ] Node.js and Express backend
 - [ ] MongoDB or MySQL database for saving complaints
 - [ ] Photo upload storage
@@ -91,6 +102,11 @@ Open `index.html` in a browser. Chrome is recommended for voice input.
 - [ ] Real-time tracking and analytics
 - [ ] AI-based summarization
 
-## 🤝 Contributing
+## 🎓 Learning Outcomes
+Semantic HTML forms, CSS layout, DOM scripting, browser APIs and designing a user-friendly civic service flow.
 
-All contributions are welcome. Open an issue for bugs or feature ideas, or submit a pull request.
+## 🤝 Contributing
+Contributions are welcome. Open an issue for bugs or ideas, or submit a pull request.
+
+---
+<p align="center"><strong>Citizen Portal – Making Every Complaint Easier to Raise. 🏛️</strong></p>
