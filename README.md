@@ -25,7 +25,7 @@ Citizens often do not know where to report a civic issue or how to describe it. 
 
 <table>
 <tr><td width="50%" valign="top"><a href="screenshots/2-rural-complaint.png"><img src="screenshots/2-rural-complaint.png" width="100%" alt="Rural Complaint"/></a><p align="center"><b>Rural Complaint</b><br/>Village categories with a drafted description</p></td><td width="50%" valign="top"><a href="screenshots/3-urban-complaint.png"><img src="screenshots/3-urban-complaint.png" width="100%" alt="Urban Complaint"/></a><p align="center"><b>Urban Complaint</b><br/>City categories and community voting</p></td></tr>
-<tr><td width="50%" valign="top"><a href="screenshots/4-tracker.png"><img src="screenshots/4-tracker.png" width="100%" alt="Status Tracker"/></a><p align="center"><b>Status Tracker</b><br/>Four-stage progress view (sample)</p></td><td width="50%" valign="top"><a href="screenshots/5-dashboard.png"><img src="screenshots/5-dashboard.png" width="100%" alt="Dashboard"/></a><p align="center"><b>Dashboard</b><br/>Analytics cards (sample data)</p></td></tr>
+<tr><td width="50%" valign="top"><a href="screenshots/4-tracker.png"><img src="screenshots/4-tracker.png" width="100%" alt="Status Tracker"/></a><p align="center"><b>Status Tracker</b><br/>Four-stage progress view (sample)</p></td><td width="50%" valign="top"><a href="https://github.com/MANSI-cse/Citizen-Complaint-and-public-service-Portal/blob/main/Images/Screenshot%20(63).png" width="100%" alt="Dashboard"/></a><p align="center"><b>Dashboard</b><br/>Analytics cards (sample data)</p></td></tr>
 </table>
 
 <a id="features"></a>
