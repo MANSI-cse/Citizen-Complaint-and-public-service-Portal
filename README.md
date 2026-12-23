@@ -73,10 +73,10 @@ flowchart LR
 ![Urban complaint with community voting](screenshots/3-urban-complaint.png)
 
 ### Status Tracker (sample)
-![Status tracker](screenshots/4-tracker.png)
+![Status tracker](https://github.com/MANSI-cse/Citizen-Complaint-and-public-service-Portal/blob/main/Images/Screenshot%20(64).png)
 
 ### Dashboard (sample data)
-![Dashboard](Images/Screenshot%20(63).png)
+![Dashboard]()
 
 ## 📂 Project Structure
 ```text
