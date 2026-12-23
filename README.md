@@ -63,9 +63,6 @@ flowchart LR
 
 ## 📸 Application Screenshots
 
-### Home
-<p align="center"><img src="screenshots/1-home.png" width="85%" alt="Home page"/></p>
-
 ### Urban Complaint
 ![Urban complaint with community voting](https://github.com/MANSI-cse/Citizen-Complaint-and-public-service-Portal/blob/main/Images/Screenshot%20(61).png)
 
