@@ -1,107 +1,154 @@
-# 🏛️ Citizen Complaint & Public Service Portal
+# Citizen Complaint & Public Service Portal
 
-<p align="center"><strong>Your Voice, Your Community.</strong></p>
-<p align="center">A front-end prototype for reporting rural and urban civic issues.</p>
+A small civic-complaint **demonstration application** with a static HTML/CSS/JavaScript frontend and a dependency-free Node.js HTTP API. Citizens can submit a complaint, receive an ID to check its current status, see basic complaint totals, and increment a shared sample vote counter.
 
-<p align="center">
-<img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5"/>
-<img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3"/>
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript"/>
-<img src="https://img.shields.io/badge/Status-Prototype-blue?style=for-the-badge" alt="Prototype"/>
-</p>
+> This repository is a learning prototype, not a production grievance-management service. It has no user accounts, administrator workflow, status updates, durable database, evidence storage, or encryption. See [Security and limitations](Documentation/SECURITY.md) before entering real personal information.
 
----
+## Features
 
-## 📌 About the Project
-This portal guides citizens through raising a civic complaint. They pick the area type, category and complaint level, then type, speak or auto-draft the description. It is a front-end prototype with no backend yet.
+- Complaint form with rural/urban-specific categories and authority level.
+- Optional anonymous submission and optional browser geolocation.
+- Browser speech recognition when supported.
+- A locally generated complaint-writing template (not an AI service).
+- API-backed complaint IDs, status lookup, summary statistics, and a shared vote counter.
+- Responsive interface and accessible form feedback.
 
-## 🎯 Problem Statement
-- Citizens often do not know where to report a civic issue.
-- They may not know how to describe it.
-- Rural and urban areas have different kinds of problems.
+Evidence uploads are not implemented. Selected files are not accepted or stored.
 
-## 💡 Proposed Solution
-A guided form with area-based categories, a choice of authority level, and voice input or drafting help for the description.
+## Technology
 
-## ✨ Key Features
+- Frontend: HTML5, CSS, browser JavaScript APIs.
+- Backend: Node.js built-in HTTP, filesystem, and crypto modules.
+- Persistence: a local JSON file. No database or third-party runtime packages.
+- Tests: Node.js built-in test runner.
 
-### 1. Guided Complaint Filing
-- Categories change with the rural or urban area selected.
-- Levels: Gram Panchayat, District, State or Central.
+## Architecture
 
-### 2. Easy Description
-- Voice input using the Web Speech API (`en-IN`).
-- Drafting from a JavaScript text template.
-
-### 3. Supporting Details
-- Location through the browser Geolocation API.
-- Evidence file input and an anonymity checkbox.
-
-### 4. Community & Tracking
-- Vote counter for the current session.
-- Four-stage status tracker (sample).
-- Dashboard cards (sample data).
-
-## 🛠️ Technology Stack
-
-| Component | Technology |
-|---|---|
-| Structure | HTML5 |
-| Styling | CSS3 |
-| Logic | JavaScript |
-| Browser APIs | Web Speech, Geolocation |
-
-## 🔄 Workflow
-
-```mermaid
-flowchart LR
-    A[Select area] --> B[Choose category and level]
-    B --> C[Type, speak or draft]
-    C --> D[Add evidence and location]
-    D --> E[Submit]
-```
-
-## 📸 Application Screenshots
-
-### Urban Complaint
-![Urban complaint with community voting](https://github.com/MANSI-cse/Citizen-Complaint-and-public-service-Portal/blob/main/Images/Screenshot%20(61).png)
-
-### Status Tracker (sample)
-![Status tracker](https://github.com/MANSI-cse/Citizen-Complaint-and-public-service-Portal/blob/main/Images/Screenshot%20(64).png)
-
-### Dashboard 
-![Dashboard](https://github.com/MANSI-cse/Citizen-Complaint-and-public-service-Portal/blob/main/Images/Screenshot%20(62).png)
-
-
-## 📂 Project Structure
 ```text
-├── src/            # index.html, style.css, script.js
-├── screenshots/    # App screenshots
-├── Images/         # Dashboard screenshot
-└── README.md
+Browser ── HTTP/JSON ──> Node API ──> local JSON data file
+  │                         │
+  ├─ Static files            ├─ complaints and status lookup
+  ├─ Speech / geolocation    ├─ aggregate statistics
+  └─ Complaint form          └─ sample community vote counter
 ```
 
-## ⚙️ Installation & Setup
+## Repository structure
+
+```text
+Citizen-portal-Frontend/   Static web application
+Citizen-portal-backend/    Node API and automated tests
+Citizen-portal-docs/       Older project documentation and its license
+Documentation/             Architecture, API, security, and upload guides
+Images/                    Screenshots and image assets
+How-to-upload.md/           Repository upload notes
+.env.example               Local backend settings template
+```
+
+There is no separate AI engine or mobile-app project in this repository. The “Draft Complaint” button uses a text template, not an AI model.
+
+## Prerequisites
+
+- Node.js **20.6 or newer** (the backend uses Node's built-in `--env-file` option).
+- Python 3 for the simple static frontend server, or another static web server.
+- A modern browser. Voice input and location access depend on browser support and permissions.
+
+No `npm install` is needed; the backend has no package dependencies.
+
+## AI engine
+
+There is no AI service or engine to install or run. “Draft Complaint” creates editable text in the browser from the selected area and category.
+
+## Configure and run locally
+
+Run the API and frontend in separate terminals from the repository root.
+
+### 1. Configure the backend
+
 ```bash
-git clone https://github.com/MANSI-cse/Citizen-Complaint-and-public-service-Portal.git
-cd Citizen-Complaint-and-public-service-Portal/src
+cp .env.example .env
 ```
-Open `index.html` in a browser. Chrome is recommended for voice input.
 
-## 🔮 Future Enhancements
-- [ ] Node.js and Express backend
-- [ ] MongoDB or MySQL database for saving complaints
-- [ ] Photo upload storage
-- [ ] User authentication (JWT/OAuth) and admin panel
-- [ ] Mobile-responsive layout
-- [ ] Real-time tracking and analytics
-- [ ] AI-based summarization
+The example values are for local development only. Adjust `PORT`, `HOST`, `ALLOWED_ORIGIN`, and `DATA_FILE` if your setup differs. Do not commit `.env` or the generated complaint data file.
 
-## 🎓 Learning Outcomes
-Semantic HTML forms, CSS layout, DOM scripting, browser APIs and designing a user-friendly civic service flow.
+### 2. Start the API
 
-## 🤝 Contributing
-Contributions are welcome. Open an issue for bugs or ideas, or submit a pull request.
+```bash
+npm --prefix Citizen-portal-backend start
+```
 
----
-<p align="center"><strong>Citizen Portal – Making Every Complaint Easier to Raise. 🏛️</strong></p>
+The API listens on `http://127.0.0.1:3000`. Complaint data is created at `Citizen-portal-backend/data.json` when the first complaint or vote is saved.
+
+### 3. Database and data storage
+
+This project does not connect to a database. The API creates a local JSON file at the `DATA_FILE` path on the first write. Set `DATA_FILE` in `.env` to choose another location. The JSON file is plaintext and intended only for local demo data.
+
+### 4. Start the frontend
+
+In another terminal:
+
+```bash
+cd Citizen-portal-Frontend
+python3 -m http.server 5500
+```
+
+Open <http://localhost:5500>. The frontend's API address is configured in [config.js](Citizen-portal-Frontend/config.js). The API allows the configured `ALLOWED_ORIGIN`; for a different frontend origin, update `.env` and restart the API.
+
+### 5. Run backend tests
+
+From the repository root:
+
+```bash
+npm --prefix Citizen-portal-backend test
+```
+
+The tests use temporary files and an ephemeral local port; they do not alter your complaint data.
+
+## Environment variables
+
+| Variable | Example | Purpose |
+|---|---|---|
+| `PORT` | `3000` | HTTP port for the API |
+| `HOST` | `127.0.0.1` | Network interface to bind; keep local for development |
+| `ALLOWED_ORIGIN` | `http://localhost:5500` | Exact browser origin allowed by CORS; comma-separated origins are supported |
+| `DATA_FILE` | `./data.json` | JSON storage path, relative to the backend process working directory or absolute |
+
+`ALLOWED_ORIGIN` is not an authentication mechanism. Requests without an `Origin` header, such as command-line clients, are permitted; do not expose this demo API publicly.
+For local development the API binds to loopback (`127.0.0.1`). Setting `HOST=0.0.0.0` exposes it on network interfaces and is not recommended for this prototype.
+
+## API
+
+| Method | Path | Purpose |
+|---|---|---|
+| `POST` | `/api/complaints` | Validate and save a complaint; returns its ID and initial status |
+| `GET` | `/api/complaints/{id}` | Return the complaint ID and current status only |
+| `GET` | `/api/stats` | Return total, resolved, pending, and most common category |
+| `GET` | `/api/votes` | Read the shared sample vote count |
+| `POST` | `/api/votes` | Increment the shared sample vote count |
+
+See [API reference](Documentation/API.md) for request fields and examples.
+For publishing changes to GitHub, follow the [upload guide](Documentation/UPLOAD.md).
+
+## Screenshots
+
+These are screenshots of the project prototype; displayed values in older screenshots may be sample data.
+
+| Complaint form | Status tracker | Dashboard |
+|---|---|---|
+| ![Complaint form](Images/Screenshot%20%2861%29.png) | ![Complaint tracker](Images/Screenshot%20%2864%29.png) | ![Dashboard](Images/Screenshot%20%2865%29.png) |
+
+## Troubleshooting
+
+- **Node rejects `--env-file`:** upgrade Node to version 20.6 or newer.
+- **Browser says the API is unreachable:** make sure the API is running, and confirm the URL in `Citizen-portal-Frontend/config.js`.
+- **CORS error:** set `ALLOWED_ORIGIN` to the exact frontend origin, including scheme and port (for example `http://localhost:5500`), then restart the API.
+- **Port is already in use:** choose an unused `PORT` in `.env`, update `API_URL` in the frontend config, and run again.
+- **Voice or location does not work:** check browser support and grant the requested permission. Geolocation generally requires HTTPS or localhost.
+- **API will not start after editing stored data:** stop and inspect the local JSON file; malformed or structurally invalid data is reported rather than silently replaced.
+
+## Contributing
+
+Please read [CONTRIBUTING.md](CONTRIBUTING.md). Use issues for bugs or proposals, and include steps to reproduce and test results with pull requests.
+
+## License
+
+Released under the [MIT License](LICENSE).

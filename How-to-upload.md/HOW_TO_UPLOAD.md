@@ -1,12 +1,5 @@
-# Upload to GitHub
+# Upload guide
 
-Create three EMPTY repositories on github.com (no README), named like the three folders. Then, inside each folder:
+The current publishing instructions are maintained in [Documentation/UPLOAD.md](../Documentation/UPLOAD.md).
 
-```bash
-git init
-git add .
-git commit -m "Initial commit"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/FOLDER_NAME.git
-git push -u origin main
-```
+This legacy path is kept so existing links continue to work. The project is one repository; do not create separate repositories inside its frontend, backend, or documentation folders.

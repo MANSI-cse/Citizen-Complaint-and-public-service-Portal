@@ -1,0 +1,19 @@
+# Local environment and complaint data
+.env
+.env.*
+!.env.example
+/Citizen-portal-backend/data.json
+/Citizen-portal-backend/*.tmp
+
+# Dependencies, logs, and generated files
+node_modules/
+npm-debug.log*
+*.log
+
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
