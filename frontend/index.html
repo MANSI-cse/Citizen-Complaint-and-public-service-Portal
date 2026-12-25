@@ -22,6 +22,7 @@
   <button type="button" data-page="complaint">Register Complaint</button>
   <button type="button" data-page="tracker">Track Complaint</button>
   <button type="button" data-page="dashboard">Dashboard</button>
+  <button type="button" data-page="admin">Admin</button>
 </nav>
 
 <main>
@@ -82,15 +83,15 @@
     <label for="location">Location (optional)</label>
     <input type="text" id="location" name="location" maxlength="200" placeholder="Optional location details">
     <button type="button" id="locationButton">Detect Location</button>
-    <p class="notice">Complaint details and location are stored unencrypted in the local demo data file.</p>
+    <p class="notice">Complaint details and location are stored in the portal database.</p>
 
     <button class="submit" type="submit">Submit Complaint</button>
     <p id="submitMessage" role="status" aria-live="polite"></p>
   </form>
 
   <div class="community-vote">
-    <h3>Sample Community Issue</h3>
-    <p>Vote count is shared by this demo server and is not tied to an individual issue.</p>
+    <h3>Community Issue Vote</h3>
+    <p>Each browser can vote once. Clearing browser cookies may allow another vote.</p>
     <button class="vote" id="voteButton" type="button">Vote</button>
     <p id="voteCount" role="status" aria-live="polite">Votes: 0</p>
     <p id="voteMessage" role="status" aria-live="polite"></p>
@@ -110,7 +111,6 @@
     <div class="step" data-status="In Process">In Process</div>
     <div class="step" data-status="Resolved">Resolved</div>
   </div>
-  <p>Status transitions require an administrative workflow, which this demo does not include.</p>
 </section>
 
 <!-- DASHBOARD -->
@@ -123,6 +123,37 @@
     <div class="card"><h3>Most Common Issue</h3><p id="common">-</p></div>
   </div>
   <p id="statsMessage" role="status" aria-live="polite"></p>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" aria-hidden="true">
+  <h2>Administrator</h2>
+  <form id="adminLoginForm" class="admin-login">
+    <label for="adminUsername">Username</label>
+    <input id="adminUsername" name="username" autocomplete="username" required>
+    <label for="adminPassword">Password</label>
+    <input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
+    <button class="submit" type="submit">Sign in</button>
+    <p id="adminLoginMessage" role="status" aria-live="polite"></p>
+  </form>
+  <div id="adminPanel" hidden>
+    <button id="adminLogoutButton" type="button">Sign out</button>
+    <p id="adminMessage" role="status" aria-live="polite"></p>
+    <div class="admin-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Complaint</th>
+            <th scope="col">Category</th>
+            <th scope="col">Description</th>
+            <th scope="col">Status</th>
+            <th scope="col">Update</th>
+          </tr>
+        </thead>
+        <tbody id="adminComplaints"></tbody>
+      </table>
+    </div>
+  </div>
 </section>
 </main>
 

@@ -1,26 +1,23 @@
-# Security notes and limitations
+# Security and privacy
 
-This codebase is a local-use demonstration, not a production system for collecting civic complaints.
+This project is a small civic-complaint portal, not a certified government case-management system. Do not submit real sensitive or emergency information without the required privacy, legal, and operational review.
 
-## What the prototype does
+## Implemented controls
 
-- Binds to loopback (`127.0.0.1`) by default; run it only in a trusted development environment.
-- Restricts browser CORS responses to configured exact origins. CORS is not authentication: non-browser clients can call the API.
-- Validates complaint field types, allowed categories and levels, string lengths, JSON content type, and request-body size.
-- Writes its JSON store via a temporary file and atomic rename, with restrictive permissions for newly created files.
-- Returns only the complaint ID and status from the tracking endpoint and uses generic storage errors in HTTP responses.
-- Does not include passwords, login, OTP, sessions, JWTs, encryption keys, TLS configuration, or an AI engine.
+- PostgreSQL parameterized queries and input validation for complaint fields.
+- Administrator-only complaint queue and status updates, with environment-configured credentials and signed, expiring HTTP-only session cookies.
+- Hashed random voter tokens and a database uniqueness constraint to limit each browser to one vote.
+- Request-body size limit, exact-origin CORS checks, no-store API responses, and basic browser security headers.
+- Public tracking returns only complaint ID and status.
+- Database, password, and session-secret configuration are not embedded in frontend code.
 
-## Important limitations
+## Limitations and operation
 
-- Complaint details and optional location are stored as plaintext in a local JSON file. The file may contain personal information.
-- There are no accounts or authorization, no official review/status workflow, no rate limiting, no robust multi-process database coordination, and no evidence upload.
-- Complaint IDs act as lookup references, not a complete access-control system. Do not treat this demo as a secure case-management service.
-- The default local setup uses HTTP. Do not expose it to the internet or submit real personal/sensitive information.
-- The shared vote counter has no per-user controls and can be incremented repeatedly.
+- The browser vote limit is not identity verification; a person can clear cookies or use another browser.
+- Complaint names, descriptions, and optional locations are stored in PostgreSQL as application data. Configure a trusted managed database, restrict operator access, backups, retention, and deletion policies appropriately.
+- Administrator credentials use one configured account and do not provide multi-user roles, recovery, or an audit trail.
+- There is no AI writing service, evidence upload, citizen login, or identity verification.
+- The application does not provide end-to-end encryption or a complete abuse-prevention/rate-limiting system.
+- Keep production secrets private, use HTTPS, limit database access to the app, monitor service health, and maintain tested backups.
 
-Before any real-world deployment, the project needs a threat model and privacy review, authenticated/authorized roles, encrypted transport and storage with managed keys, durable database transactions/backups, abuse controls, operational monitoring, and an administrative workflow. These are substantial design requirements and are intentionally not simulated by this demo.
-
-## Repository history scan
-
-At the time of this audit, a text-pattern scan of the tracked source and available Git refs did not find credential-like strings. This is not a guarantee that every secret type or external copy has been detected. No history rewriting was performed. If a real credential or sensitive personal record is ever found in any branch, tag, fork, or published copy, revoke/rotate the credential and follow the provider's repository-secret cleanup guidance; rewriting history alone does not revoke a credential.
+Anonymous submission omits the submitted name only. A complaint's description or location may identify the submitter.

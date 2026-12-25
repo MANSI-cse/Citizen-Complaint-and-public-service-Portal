@@ -2,31 +2,24 @@
 
 ## Components
 
-The project is a small local demo with two independently served parts:
+- `frontend/` contains static HTML, CSS, and browser JavaScript.
+- `backend/` contains the Node.js HTTP API, PostgreSQL queries, and tests. In production it serves the frontend from the same origin.
+- PostgreSQL stores complaints and hashed browser vote tokens.
 
-1. `Citizen-portal-Frontend/` contains static HTML, CSS, and browser JavaScript. Python's built-in static server is used in the setup example; no frontend build tool or framework is required.
-2. `Citizen-portal-backend/` contains a Node.js HTTP API. The server uses Node built-in modules, binds to loopback by default, and has no third-party runtime dependencies.
-3. The backend persists data to a JSON file selected by `DATA_FILE`. It writes updates to a temporary file and renames it into place.
+## Complaint and status flow
 
-The browser sends JSON requests to the API. The API validates complaint fields and returns an opaque ID plus the initial status. The status route returns only that ID and status. Dashboard values and the sample vote count are also read from the API.
+The public complaint form submits validated JSON. The API stores the complaint with status `Submitted` and returns its generated ID. Public status lookup returns only the complaint ID and current status. An administrator signs in with server-configured credentials, reviews the complaint queue, and changes a complaint to a supported status.
 
-## Complaint record
+Complaint details, including optional name and location, are accessible to authenticated administrators and stored in PostgreSQL. Anonymous submissions omit the submitted name; the description and location could still identify a person.
 
-A complaint record contains:
+## Administrator session
 
-- Generated ID and creation timestamp.
-- Name, or an empty name for anonymous submissions.
-- Area type, category, authority level, and description.
-- Optional location text.
-- Initial status (`Submitted`).
+The API compares login credentials against environment variables and issues a signed, eight-hour HTTP-only cookie. `SESSION_SECRET` must be a private random value of at least 32 characters. Production cookies are secure and same-site strict.
 
-Anonymous submission omits the submitted name only; the description and optional location can still identify a person. The JSON file is plaintext.
+## Voting
 
-## Request boundaries
+The server creates a random HTTP-only browser token and stores only its SHA-256 hash in PostgreSQL. A unique constraint enforces one vote for each token. This deters repeat voting in a browser but does not verify a real person's identity; clearing cookies can bypass the limit.
 
-- The frontend and API are separate HTTP origins in the local setup. `ALLOWED_ORIGIN` permits only configured browser origins; it does not authenticate clients.
-- Complaint submissions are limited in size, validated against the category/level options, and bounded by field length.
-- Complaint lookup does not return the name, description, or location.
-- Requests without an `Origin` header are still accepted for command-line clients. The application is intended for local use, not public deployment.
+## Boundaries
 
-There is no database transaction layer, user/account service, administrative workflow, upload storage, AI engine, or mobile application in this repository. Those capabilities require separate product and security decisions.
+Complaint inputs are validated and limited to 16 KiB. CORS allows only exact configured origins, but CORS is not authentication. Use HTTPS in production and protect database and administrator credentials. The complaint draft is a local text template. There is no AI service, evidence upload, or citizen account system.

@@ -1,153 +1,84 @@
 # Citizen Complaint & Public Service Portal
 
-A small civic-complaint **demonstration application** with a static HTML/CSS/JavaScript frontend and a dependency-free Node.js HTTP API. Citizens can submit a complaint, receive an ID to check its current status, see basic complaint totals, and increment a shared sample vote counter.
+A civic complaint portal with a static browser interface and a Node.js API backed by PostgreSQL. Citizens can submit and track complaints, administrators can review complaints and update their status, and each browser can cast one community vote.
 
-> This repository is a learning prototype, not a production grievance-management service. It has no user accounts, administrator workflow, status updates, durable database, evidence storage, or encryption. See [Security and limitations](Documentation/SECURITY.md) before entering real personal information.
+The complaint-writing button creates a local text template; it does not use AI. Evidence uploads and citizen accounts are not implemented. Do not submit sensitive personal information.
 
 ## Features
 
-- Complaint form with rural/urban-specific categories and authority level.
-- Optional anonymous submission and optional browser geolocation.
-- Browser speech recognition when supported.
-- A locally generated complaint-writing template (not an AI service).
-- API-backed complaint IDs, status lookup, summary statistics, and a shared vote counter.
-- Responsive interface and accessible form feedback.
+- Rural and urban complaint categories, optional anonymous submissions, and status tracking.
+- Administrator login and a private complaint queue with status updates.
+- PostgreSQL storage for complaints and votes.
+- One vote per browser cookie; clearing browser cookies can allow another vote.
+- Browser voice recognition and optional geolocation when supported.
+- Responsive static frontend; the API serves it on the same origin in production.
 
-Evidence uploads are not implemented. Selected files are not accepted or stored.
-
-## Technology
-
-- Frontend: HTML5, CSS, browser JavaScript APIs.
-- Backend: Node.js built-in HTTP, filesystem, and crypto modules.
-- Persistence: a local JSON file. No database or third-party runtime packages.
-- Tests: Node.js built-in test runner.
-
-## Architecture
+## Project layout
 
 ```text
-Browser ── HTTP/JSON ──> Node API ──> local JSON data file
-  │                         │
-  ├─ Static files            ├─ complaints and status lookup
-  ├─ Speech / geolocation    ├─ aggregate statistics
-  └─ Complaint form          └─ sample community vote counter
+frontend/       Static HTML, CSS, and browser JavaScript
+backend/        Node.js API and tests
+Documentation/  API, architecture, security, and deployment guides
+Images/         Screenshots and image assets
+compose.yaml    Local PostgreSQL service
+render.yaml     Render web service and managed PostgreSQL blueprint
 ```
 
-## Repository structure
+## Requirements
 
-```text
-Citizen-portal-Frontend/   Static web application
-Citizen-portal-backend/    Node API and automated tests
-Citizen-portal-docs/       Older project documentation and its license
-Documentation/             Architecture, API, security, and upload guides
-Images/                    Screenshots and image assets
-How-to-upload.md/           Repository upload notes
-.env.example               Local backend settings template
-```
+- Node.js 22.9 or newer.
+- Docker Compose for the local PostgreSQL service, or another PostgreSQL database.
+- Python 3 for serving the frontend separately during local development.
 
-There is no separate AI engine or mobile-app project in this repository. The “Draft Complaint” button uses a text template, not an AI model.
+## Run locally
 
-## Prerequisites
+1. Configure local environment variables:
 
-- Node.js **20.6 or newer** (the backend uses Node's built-in `--env-file` option).
-- Python 3 for the simple static frontend server, or another static web server.
-- A modern browser. Voice input and location access depend on browser support and permissions.
+   ```bash
+   cp .env.example .env
+   ```
 
-No `npm install` is needed; the backend has no package dependencies.
+   Replace the example database password, administrator password, and session secret. Keep `.env` private.
 
-## AI engine
+2. Start PostgreSQL and install the API dependencies:
 
-There is no AI service or engine to install or run. “Draft Complaint” creates editable text in the browser from the selected area and category.
+   ```bash
+   docker compose up -d db
+   npm --prefix backend ci
+   ```
 
-## Configure and run locally
+3. Start the API from the repository root:
 
-Run the API and frontend in separate terminals from the repository root.
+   ```bash
+   npm --prefix backend start
+   ```
 
-### 1. Configure the backend
+   It listens at `http://127.0.0.1:3000`.
 
-```bash
-cp .env.example .env
-```
+4. In a second terminal, serve the frontend:
 
-The example values are for local development only. Adjust `PORT`, `HOST`, `ALLOWED_ORIGIN`, and `DATA_FILE` if your setup differs. Do not commit `.env` or the generated complaint data file.
+   ```bash
+   cd frontend
+   python3 -m http.server 5500
+   ```
 
-### 2. Start the API
+   Open <http://localhost:5500>. The local frontend config points to the API on port 3000. When served by the backend, the frontend uses the same-origin API automatically.
 
-```bash
-npm --prefix Citizen-portal-backend start
-```
+5. Run the backend tests:
 
-The API listens on `http://127.0.0.1:3000`. Complaint data is created at `Citizen-portal-backend/data.json` when the first complaint or vote is saved.
+   ```bash
+   npm --prefix backend test
+   ```
 
-### 3. Database and data storage
+## Administrator
 
-This project does not connect to a database. The API creates a local JSON file at the `DATA_FILE` path on the first write. Set `DATA_FILE` in `.env` to choose another location. The JSON file is plaintext and intended only for local demo data.
+Set `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and a random `SESSION_SECRET` of at least 32 characters in the API environment. Sign in from the **Admin** page. There is no public administrator registration or hard-coded default account. Admin sessions expire after eight hours and use HTTP-only cookies.
 
-### 4. Start the frontend
+## Deploy to Render
 
-In another terminal:
+The [`render.yaml`](render.yaml) blueprint provisions the API/web app and a managed PostgreSQL database. Connect this repository in Render and create a Blueprint Instance from the file. Supply `ADMIN_USERNAME` and `ADMIN_PASSWORD` as private values when prompted; Render generates `SESSION_SECRET`. The blueprint uses a paid Render PostgreSQL plan; review its pricing before provisioning. `DATABASE_URL` is connected to the managed database, and the web service serves the frontend and API from one HTTPS origin.
 
-```bash
-cd Citizen-portal-Frontend
-python3 -m http.server 5500
-```
-
-Open <http://localhost:5500>. The frontend's API address is configured in [config.js](Citizen-portal-Frontend/config.js). The API allows the configured `ALLOWED_ORIGIN`; for a different frontend origin, update `.env` and restart the API.
-
-### 5. Run backend tests
-
-From the repository root:
-
-```bash
-npm --prefix Citizen-portal-backend test
-```
-
-The tests use temporary files and an ephemeral local port; they do not alter your complaint data.
-
-## Environment variables
-
-| Variable | Example | Purpose |
-|---|---|---|
-| `PORT` | `3000` | HTTP port for the API |
-| `HOST` | `127.0.0.1` | Network interface to bind; keep local for development |
-| `ALLOWED_ORIGIN` | `http://localhost:5500` | Exact browser origin allowed by CORS; comma-separated origins are supported |
-| `DATA_FILE` | `./data.json` | JSON storage path, relative to the backend process working directory or absolute |
-
-`ALLOWED_ORIGIN` is not an authentication mechanism. Requests without an `Origin` header, such as command-line clients, are permitted; do not expose this demo API publicly.
-For local development the API binds to loopback (`127.0.0.1`). Setting `HOST=0.0.0.0` exposes it on network interfaces and is not recommended for this prototype.
-
-## API
-
-| Method | Path | Purpose |
-|---|---|---|
-| `POST` | `/api/complaints` | Validate and save a complaint; returns its ID and initial status |
-| `GET` | `/api/complaints/{id}` | Return the complaint ID and current status only |
-| `GET` | `/api/stats` | Return total, resolved, pending, and most common category |
-| `GET` | `/api/votes` | Read the shared sample vote count |
-| `POST` | `/api/votes` | Increment the shared sample vote count |
-
-See [API reference](Documentation/API.md) for request fields and examples.
-For publishing changes to GitHub, follow the [upload guide](Documentation/UPLOAD.md).
-
-## Screenshots
-
-These are screenshots of the project prototype; displayed values in older screenshots may be sample data.
-
-| Complaint form | Status tracker | Dashboard |
-|---|---|---|
-| ![Complaint form](Images/Screenshot%20%2861%29.png) | ![Complaint tracker](Images/Screenshot%20%2864%29.png) | ![Dashboard](Images/Screenshot%20%2865%29.png) |
-
-## Troubleshooting
-
-- **Node rejects `--env-file`:** upgrade Node to version 20.6 or newer.
-- **Browser says the API is unreachable:** make sure the API is running, and confirm the URL in `Citizen-portal-Frontend/config.js`.
-- **CORS error:** set `ALLOWED_ORIGIN` to the exact frontend origin, including scheme and port (for example `http://localhost:5500`), then restart the API.
-- **Port is already in use:** choose an unused `PORT` in `.env`, update `API_URL` in the frontend config, and run again.
-- **Voice or location does not work:** check browser support and grant the requested permission. Geolocation generally requires HTTPS or localhost.
-- **API will not start after editing stored data:** stop and inspect the local JSON file; malformed or structurally invalid data is reported rather than silently replaced.
-
-## Contributing
-
-Please read [CONTRIBUTING.md](CONTRIBUTING.md). Use issues for bugs or proposals, and include steps to reproduce and test results with pull requests.
+See [deployment and operations](Documentation/DEPLOYMENT.md), [API reference](Documentation/API.md), and [security notes](Documentation/SECURITY.md).
 
 ## License
 

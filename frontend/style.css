@@ -140,6 +140,10 @@ textarea {
   resize: vertical;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .form-actions {
   display: flex;
   flex-wrap: wrap;
@@ -226,6 +230,42 @@ textarea {
 
 .card h3 {
   font-size: 1rem;
+}
+
+.admin-login {
+  max-width: 480px;
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+  margin-top: 16px;
+  text-align: left;
+}
+
+.admin-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.admin-table-wrap th,
+.admin-table-wrap td {
+  padding: 10px;
+  border: 1px solid #c5cbd1;
+  vertical-align: top;
+}
+
+.admin-table-wrap td:nth-child(1) {
+  min-width: 180px;
+  overflow-wrap: anywhere;
+}
+
+.admin-table-wrap td:nth-child(3) {
+  min-width: 240px;
+}
+
+.admin-table-wrap select {
+  min-width: 140px;
 }
 
 #submitMessage,

@@ -5,7 +5,10 @@ const MAX_DESCRIPTION_LENGTH = 2000;
 
 function showPage(page) {
   const target = $(page);
-  if (!target || !["home", "complaint", "tracker", "dashboard"].includes(page)) {
+  if (
+    !target ||
+    !["home", "complaint", "tracker", "dashboard", "admin"].includes(page)
+  ) {
     return;
   }
 
@@ -22,6 +25,7 @@ function showPage(page) {
     }
   });
   if (page === "dashboard") loadStats();
+  if (page === "admin") loadAdmin();
 }
 
 function loadAreaCategories() {
@@ -140,6 +144,7 @@ async function api(route, options = {}) {
     response = await fetch(new URL(route.replace(/^\//, ""), `${baseUrl.href.replace(/\/?$/, "/")}`), {
       ...options,
       signal: controller.signal,
+      credentials: "include",
       headers: {
         ...(options.body ? { "Content-Type": "application/json" } : {}),
         ...options.headers,
@@ -160,7 +165,12 @@ async function api(route, options = {}) {
   } catch {
     throw new Error("The server returned an invalid response.");
   }
-  if (!response.ok) throw new Error(data.error || "Request failed.");
+  if (!response.ok) {
+    const error = new Error(data.error || "Request failed.");
+    error.status = response.status;
+    error.data = data;
+    throw error;
+  }
   return data;
 }
 
@@ -233,23 +243,142 @@ async function loadVotes() {
   try {
     const data = await api("/api/votes");
     $("voteCount").textContent = `Votes: ${data.votes}`;
-    $("voteMessage").textContent = "";
+    $("voteButton").disabled = data.hasVoted;
+    $("voteMessage").textContent = data.hasVoted
+      ? "You have already voted from this browser."
+      : "";
   } catch (error) {
     $("voteMessage").textContent = `Could not load votes: ${error.message}`;
   }
 }
 
 async function vote() {
+  if ($("voteButton").disabled) return;
   $("voteButton").disabled = true;
   $("voteMessage").textContent = "Saving vote...";
   try {
     const data = await api("/api/votes", { method: "POST" });
     $("voteCount").textContent = `Votes: ${data.votes}`;
-    $("voteMessage").textContent = "";
+    $("voteMessage").textContent = "Your vote has been recorded.";
   } catch (error) {
-    $("voteMessage").textContent = `Could not save vote: ${error.message}`;
+    if (error.status === 409) {
+      $("voteCount").textContent = `Votes: ${error.data.votes}`;
+      $("voteMessage").textContent = error.message;
+    } else {
+      $("voteMessage").textContent = `Could not save vote: ${error.message}`;
+      $("voteButton").disabled = false;
+    }
+  }
+}
+
+function setAdminAuthenticated(authenticated) {
+  $("adminLoginForm").hidden = authenticated;
+  $("adminPanel").hidden = !authenticated;
+}
+
+function addTableCell(row, value) {
+  const cell = document.createElement("td");
+  cell.textContent = value;
+  row.append(cell);
+  return cell;
+}
+
+async function loadAdminComplaints() {
+  $("adminMessage").textContent = "Loading complaints...";
+  try {
+    const data = await api("/api/admin/complaints");
+    const body = $("adminComplaints");
+    body.replaceChildren();
+    for (const complaint of data.complaints) {
+      const row = document.createElement("tr");
+      addTableCell(row, complaint.id);
+      addTableCell(row, `${complaint.areaType} / ${complaint.category}`);
+      addTableCell(row, complaint.description);
+      const statusCell = addTableCell(row, "");
+      const statusSelect = document.createElement("select");
+      statusSelect.setAttribute("aria-label", `Status for complaint ${complaint.id}`);
+      for (const status of ["Submitted", "Under Review", "In Process", "Resolved"]) {
+        statusSelect.add(new Option(status, status, false, status === complaint.status));
+      }
+      statusCell.append(statusSelect);
+      const actionCell = document.createElement("td");
+      const updateButton = document.createElement("button");
+      updateButton.type = "button";
+      updateButton.textContent = "Update";
+      updateButton.addEventListener("click", () =>
+        updateComplaintStatus(complaint.id, statusSelect.value, updateButton),
+      );
+      actionCell.append(updateButton);
+      row.append(actionCell);
+      body.append(row);
+    }
+    $("adminMessage").textContent = data.complaints.length
+      ? ""
+      : "No complaints have been submitted.";
+  } catch (error) {
+    $("adminMessage").textContent = error.message;
+    if (error.status === 401) setAdminAuthenticated(false);
+  }
+}
+
+async function loadAdmin() {
+  $("adminLoginMessage").textContent = "";
+  try {
+    const data = await api("/api/admin/session");
+    setAdminAuthenticated(data.authenticated);
+    if (data.authenticated) await loadAdminComplaints();
+  } catch (error) {
+    setAdminAuthenticated(false);
+    $("adminLoginMessage").textContent = `Could not check login: ${error.message}`;
+  }
+}
+
+async function submitAdminLogin(event) {
+  event.preventDefault();
+  const submitButton = $("adminLoginForm").querySelector('[type="submit"]');
+  submitButton.disabled = true;
+  $("adminLoginMessage").textContent = "Signing in...";
+  try {
+    await api("/api/admin/login", {
+      method: "POST",
+      body: JSON.stringify({
+        username: $("adminUsername").value,
+        password: $("adminPassword").value,
+      }),
+    });
+    $("adminPassword").value = "";
+    setAdminAuthenticated(true);
+    await loadAdminComplaints();
+  } catch (error) {
+    $("adminLoginMessage").textContent = error.message;
   } finally {
-    $("voteButton").disabled = false;
+    submitButton.disabled = false;
+  }
+}
+
+async function updateComplaintStatus(id, status, button) {
+  button.disabled = true;
+  $("adminMessage").textContent = "Updating complaint...";
+  try {
+    await api(`/api/admin/complaints/${encodeURIComponent(id)}/status`, {
+      method: "PATCH",
+      body: JSON.stringify({ status }),
+    });
+    await loadAdminComplaints();
+  } catch (error) {
+    $("adminMessage").textContent = `Could not update status: ${error.message}`;
+    if (error.status === 401) setAdminAuthenticated(false);
+    button.disabled = false;
+  }
+}
+
+async function logoutAdmin() {
+  try {
+    await api("/api/admin/logout", { method: "POST" });
+    setAdminAuthenticated(false);
+    $("adminComplaints").replaceChildren();
+  } catch (error) {
+    $("adminMessage").textContent = `Could not sign out: ${error.message}`;
   }
 }
 
@@ -266,5 +395,7 @@ $("locationButton").addEventListener("click", getLocation);
 $("complaintForm").addEventListener("submit", submitComplaint);
 $("trackButton").addEventListener("click", trackComplaint);
 $("voteButton").addEventListener("click", vote);
+$("adminLoginForm").addEventListener("submit", submitAdminLogin);
+$("adminLogoutButton").addEventListener("click", logoutAdmin);
 loadAreaCategories();
 loadVotes();
