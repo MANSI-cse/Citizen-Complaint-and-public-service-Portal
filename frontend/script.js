@@ -26,6 +26,9 @@ function showPage(page) {
   });
   if (page === "dashboard") loadStats();
   if (page === "admin") loadAdmin();
+  if (window.location.hash !== `#${page}`) {
+    window.history.replaceState(null, "", `#${page}`);
+  }
 }
 
 function loadAreaCategories() {
@@ -385,6 +388,9 @@ async function logoutAdmin() {
 document.querySelectorAll("[data-page]").forEach((button) => {
   button.addEventListener("click", () => showPage(button.dataset.page));
 });
+window.addEventListener("hashchange", () => {
+  showPage(window.location.hash.slice(1) || "home");
+});
 $("areaType").addEventListener("change", loadAreaCategories);
 $("anonymous").addEventListener("change", () => {
   $("name").required = !$("anonymous").checked;
@@ -399,3 +405,7 @@ $("adminLoginForm").addEventListener("submit", submitAdminLogin);
 $("adminLogoutButton").addEventListener("click", logoutAdmin);
 loadAreaCategories();
 loadVotes();
+const initialPage = window.location.hash.slice(1);
+if (["home", "complaint", "tracker", "dashboard", "admin"].includes(initialPage)) {
+  showPage(initialPage);
+}

@@ -3,42 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
+<meta name="description" content="Submit and track public service complaints in this independent citizen portal demo.">
+<meta name="theme-color" content="#1f3a5f">
 <title>Citizen Complaint Portal</title>
-
 <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
-<header>
+<header class="site-header">
   <h1>Citizen Complaint & Public Service Portal</h1>
   <p class="subtitle">Your voice as a citizen helps build a stronger and better nation.</p>
 </header>
 
 <nav aria-label="Main navigation">
-  <button type="button" data-page="home" aria-current="page">Home</button>
+  <button type="button" data-page="home" aria-current="page">Overview</button>
   <button type="button" data-page="complaint">Register Complaint</button>
   <button type="button" data-page="tracker">Track Complaint</button>
   <button type="button" data-page="dashboard">Dashboard</button>
   <button type="button" data-page="admin">Admin</button>
 </nav>
 
-<main>
+<main id="main-content">
 <!-- HOME -->
-<section id="home" class="active" aria-hidden="false">
-  <h2>Citizen Public Grievance System</h2>
+<section id="home" class="active" aria-hidden="false" aria-labelledby="home-title">
+  <h2 id="home-title" tabindex="-1">Citizen Public Grievance System</h2>
   <p>Report problems from rural villages or urban cities. Help authorities improve infrastructure and public services.</p>
   <div class="hero">
-    <img src="https://images.unsplash.com/photo-1597262975002-c5c3b14bbd62" alt="A citizen's hands holding a small plant" loading="lazy">
-    <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad" alt="Historic civic buildings in a city" loading="lazy">
+    <article class="feature-card">
+      <span class="feature-icon" aria-hidden="true">01</span>
+      <h3>Report an issue</h3>
+      <p>Choose a category and describe the problem clearly.</p>
+    </article>
+    <article class="feature-card">
+      <span class="feature-icon" aria-hidden="true">02</span>
+      <h3>Track progress</h3>
+      <p>Use your complaint ID to check the latest status.</p>
+    </article>
   </div>
 </section>
 
 <!-- COMPLAINT PAGE -->
-<section id="complaint" aria-hidden="true">
-  <h2>Submit Complaint</h2>
+<section id="complaint" aria-hidden="true" aria-labelledby="complaint-title">
+  <h2 id="complaint-title" tabindex="-1">Submit Complaint</h2>
   <form id="complaintForm">
     <label for="name">Name</label>
     <input type="text" id="name" name="name" placeholder="Enter your name" maxlength="100" required>
@@ -99,8 +107,8 @@
 </section>
 
 <!-- TRACKER -->
-<section id="tracker" aria-hidden="true">
-  <h2>Complaint Status Tracker</h2>
+<section id="tracker" aria-hidden="true" aria-labelledby="tracker-title">
+  <h2 id="tracker-title" tabindex="-1">Complaint Status Tracker</h2>
   <label for="trackId">Complaint ID</label>
   <input type="text" id="trackId" placeholder="Enter the ID returned when submitting" autocomplete="off">
   <button type="button" id="trackButton">Check Status</button>
@@ -114,8 +122,8 @@
 </section>
 
 <!-- DASHBOARD -->
-<section id="dashboard" aria-hidden="true">
-  <h2>Complaint Analytics</h2>
+<section id="dashboard" aria-hidden="true" aria-labelledby="dashboard-title">
+  <h2 id="dashboard-title" tabindex="-1">Complaint Analytics</h2>
   <div class="cards">
     <div class="card"><h3>Total Complaints</h3><p id="total">-</p></div>
     <div class="card"><h3>Resolved</h3><p id="resolved">-</p></div>
@@ -126,8 +134,8 @@
 </section>
 
 <!-- ADMIN -->
-<section id="admin" aria-hidden="true">
-  <h2>Administrator</h2>
+<section id="admin" aria-hidden="true" aria-labelledby="admin-title">
+  <h2 id="admin-title" tabindex="-1">Administrator</h2>
   <form id="adminLoginForm" class="admin-login">
     <label for="adminUsername">Username</label>
     <input id="adminUsername" name="username" autocomplete="username" required>
@@ -156,6 +164,19 @@
   </div>
 </section>
 </main>
+
+<footer class="site-footer">
+  <p><strong>Independent fan project.</strong> This demo is not affiliated with or endorsed by any government agency.</p>
+  <p>
+    All third-party trademarks and copyrighted assets belong to their respective owners.
+    No government or third-party media is used by this demo.
+  </p>
+  <p>
+    <a href="https://github.com/MANSI-cse/Citizen-Complaint-and-public-service-Portal" rel="noopener noreferrer" target="_blank">View source on GitHub</a>
+    <span aria-hidden="true">&nbsp;|&nbsp;</span>
+    <a href="https://github.com/MANSI-cse/Citizen-Complaint-and-public-service-Portal/blob/main/LICENSE" rel="noopener noreferrer" target="_blank">MIT License</a>
+  </p>
+</footer>
 
 <script src="config.js"></script>
 <script src="script.js"></script>
