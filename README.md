@@ -13,6 +13,10 @@ The complaint-writing button creates a local text template; it does not use AI. 
 - Browser voice recognition and optional geolocation when supported.
 - Responsive static frontend; the API serves it on the same origin in production.
 
+## Screenshot
+
+![Citizen Complaint & Public Service Portal](Images/Screenshot%20(62).png)
+
 ## Project layout
 
 ```text
